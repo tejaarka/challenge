@@ -1,0 +1,39 @@
+{
+  "tables": [
+    {
+      "name": "departments",
+      "description": "Company departments.",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "primary_key": true },
+        { "name": "name", "type": "TEXT", "nullable": false }
+      ]
+    },
+    {
+      "name": "employees",
+      "description": "Employees and which department they belong to.",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "primary_key": true },
+        { "name": "name", "type": "TEXT", "nullable": false },
+        { "name": "department_id", "type": "INTEGER", "nullable": false },
+        { "name": "salary", "type": "REAL", "nullable": false },
+        { "name": "hire_date", "type": "TEXT", "nullable": false }
+      ],
+      "foreign_keys": [
+        { "column": "department_id", "references_table": "departments", "references_column": "id" }
+      ]
+    },
+    {
+      "name": "projects",
+      "description": "Projects owned by a department.",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "primary_key": true },
+        { "name": "name", "type": "TEXT", "nullable": false },
+        { "name": "department_id", "type": "INTEGER", "nullable": false },
+        { "name": "budget", "type": "REAL", "nullable": false }
+      ],
+      "foreign_keys": [
+        { "column": "department_id", "references_table": "departments", "references_column": "id" }
+      ]
+    }
+  ]
+}
