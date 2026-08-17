@@ -1,0 +1,12 @@
+# Core dependency: pure-python SQL parser used for the safety validator.
+sqlglot>=23.0.0
+
+# Optional: only needed if you use the OpenAI-backed provider.
+# openai>=1.0.0
+
+# Optional: only needed if you run the REST API server.
+# fastapi>=0.110.0
+# uvicorn>=0.29.0
+
+# Dev/test dependency.
+pytest>=8.0.0
